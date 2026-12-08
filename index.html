@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5bc2e7">
+<title>班級點餐機｜班務管理</title>
+<style>
+:root{--paper:#fdf7e6;--white:#fffcf4;--ink:#28241e;--blue:#5bc2e7;--yellow:#ffe58b;--green:#e6edc6;--peach:#f8dfc4;--pink:#f9dfd9;--muted:#655b4c;--line:#28241e;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #057796;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.05rem,4vw,3.45rem);letter-spacing:-.055em;line-height:1.15;font-weight:1000}h2{font-size:1.4rem;letter-spacing:-.03em}h3{font-size:1.03rem}p+ p{margin-top:6px}small,.muted{color:var(--muted);font-size:.87rem}input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--white);min-width:0;min-height:44px;width:100%}textarea{min-height:88px;resize:vertical}label{display:grid;gap:4px;font-weight:750;font-size:.9rem}fieldset{border:0;padding:0;margin:0}legend{font-weight:800;margin-bottom:6px}.check{display:flex;align-items:center;gap:8px}.check input{width:18px;min-height:18px;accent-color:#126681}
+.top{position:sticky;top:0;z-index:5;border-bottom:2px solid var(--ink);background:var(--white)}.top-inner{max-width:1440px;margin:auto;padding:10px 30px;display:flex;gap:14px;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:1000;letter-spacing:-.03em;font-size:1.24rem}.brandmark{width:37px;height:35px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--yellow);border-radius:11px;font-size:19px}.actions,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.actions select{width:auto;font-weight:800}.avatar{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--blue);display:grid;place-items:center}.avatar:before{content:"";display:block;width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;background:var(--white);margin-top:3px}.avatar:after{content:"";display:block;width:20px;height:10px;border:2px solid var(--ink);border-radius:11px 11px 4px 4px;background:var(--white);margin-top:-11px}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:30px;padding:26px 30px 42px}.side{position:sticky;top:93px;align-self:start}.class-card{background:var(--green);border:2px solid var(--ink);border-radius:14px;padding:13px;margin-bottom:18px;font-weight:900}.class-card small{display:block}.nav{display:grid;gap:6px}.nav button,.mobile button{border:1px solid transparent;background:transparent;border-radius:11px;padding:9px 11px;text-align:left;min-height:44px;font-weight:800}.nav button.active,.mobile button.active{background:var(--yellow);border-color:var(--ink)}.nav .icon{display:inline-grid;place-items:center;width:25px;margin-right:6px}.mobile{display:none}.stack{display:grid;gap:17px}.main{min-width:0}.headline,.card-head,.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.headline{margin-bottom:13px}.hero{min-height:218px;background:radial-gradient(#ffffff78 1px,transparent 1.5px) 0 0/12px 12px,var(--blue);border:2.5px solid var(--ink);border-radius:23px;box-shadow:5px 5px var(--ink);padding:24px 29px;display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:hidden;margin:0 5px 20px 0}.hero p{margin-top:7px;font-weight:800}.hero .row{margin-top:13px}.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:3px 9px;font-size:.82rem;line-height:1.35;font-weight:950;background:var(--yellow)}.pill.green{background:var(--green)}.pill.pink{background:var(--pink)}.pill.white{background:var(--white)}.hero h1{margin-top:8px}.art{position:relative;width:240px;height:151px;flex:none}.art .star{position:absolute;font-size:27px;font-weight:950;line-height:1}.star.s1{left:0;top:39px}.star.s2{right:16px;top:15px}.star.s3{right:0;top:55px;font-size:21px}.shadow{position:absolute;width:190px;height:16px;background:#1886ad44;border-radius:50%;bottom:11px;left:24px}.chick{position:absolute;width:92px;height:69px;border:3px solid var(--ink);background:var(--yellow);border-radius:52% 52% 45% 45%;right:20px;bottom:22px;box-shadow:inset -6px -5px #f5c75d;z-index:2}.chick:before{content:"";position:absolute;width:18px;height:22px;top:-13px;left:31px;background:var(--yellow);border:3px solid var(--ink);border-bottom:0;transform:rotate(-24deg);border-radius:80% 25% 0 0}.chick .eyes{position:absolute;width:6px;height:7px;top:28px;left:22px;background:var(--ink);border-radius:50%;box-shadow:36px 0 var(--ink),-7px 10px #f5a48d,43px 10px #f5a48d}.chick .beak{position:absolute;width:13px;height:10px;top:35px;left:38px;background:#f9a549;border:2px solid var(--ink);border-radius:55%;transform:rotate(-5deg)}.chick .feet{position:absolute;width:12px;height:12px;bottom:-10px;left:20px;border-bottom:3px solid var(--ink);border-left:3px solid var(--ink);border-radius:0 0 0 7px;filter:drop-shadow(38px 0 var(--ink))}.box-art{position:absolute;left:31px;bottom:26px;width:116px;height:82px;border:3px solid var(--ink);border-radius:16px;background:var(--peach);transform:rotate(-13deg);box-shadow:inset -5px -7px #e6a975;display:grid;place-items:center;font-size:41px}.box-art:before{content:"";position:absolute;top:-12px;left:-6px;right:-6px;height:16px;border:3px solid var(--ink);border-radius:9px;background:var(--white)}.box-art .seal{margin-top:7px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);align-items:start;gap:17px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.card{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;min-width:0}.card.accent{box-shadow:3px 3px var(--ink);margin:0 3px 3px 0}.card-head{border-bottom:2px solid var(--ink);background:var(--yellow);padding:9px 13px}.card-head.blue{background:var(--blue)}.card-head.green{background:var(--green)}.pad{padding:13px}.line{padding:9px 0;border-bottom:1px dashed #9e907d}.line:last-child{border-bottom:0}.btn{background:var(--white);border:1.6px solid var(--ink);border-radius:10px;padding:7px 12px;min-height:41px;font-weight:900;text-align:center}.btn.primary{background:var(--blue);box-shadow:2px 2px var(--ink)}.btn.yellow{background:var(--yellow)}.btn.danger{background:var(--pink)}.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}.full{width:100%}.menu-card .pad{padding:7px}.menu-card h3{margin-top:6px}.food{min-height:86px;border:1.5px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:2.5rem;background:var(--peach)}.food.c1{background:var(--green)}.food.c2{background:var(--pink)}.food.c3{background:var(--yellow)}.people{display:grid;gap:6px}.people div{display:flex;justify-content:space-between;gap:10px}.people b{text-align:right}.banner{border:1.5px solid var(--ink);background:var(--yellow);border-radius:12px;padding:10px 13px}.banner.alert{background:var(--pink)}.spacer{margin-top:12px}.scroll-x{overflow-x:auto}.compact{gap:8px}.tabs{display:flex;gap:7px;overflow:auto;padding:1px 0 4px}.tabs .btn{white-space:nowrap}.tabs .selected{background:var(--yellow)}.empty{padding:13px;text-align:center;color:var(--muted)}.result{background:var(--blue);border:2px solid var(--ink);border-radius:17px;min-height:142px;display:grid;place-items:center;font-size:clamp(1.65rem,6vw,2.7rem);font-weight:1000;text-align:center;padding:12px}.result.spinning{animation:bounce .21s alternate infinite}@keyframes bounce{to{transform:scale(.976) rotate(-1deg)}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.001s!important;scroll-behavior:auto!important}}.prewrap{white-space:pre-wrap;overflow-wrap:anywhere}.order-text{font-family:inherit;white-space:pre-wrap;min-height:148px}.muted-link{background:none;border:0;text-decoration:underline;padding:7px}.message{border:1px solid #bba899;border-radius:10px;padding:8px 10px;background:var(--paper)}dialog{border:2px solid var(--ink);border-radius:20px;background:var(--white);color:var(--ink);box-shadow:5px 5px var(--ink);width:min(560px,calc(100% - 28px));max-height:90dvh;padding:0}dialog::backdrop{background:#28241e86}.dialog-top{background:var(--blue);padding:13px 16px;border-bottom:2px solid var(--ink)}.dialog-body{padding:15px}.dialog-top h2{font-size:1.55rem}.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;border-radius:19px 0 0 19px;box-shadow:none;max-width:415px;width:calc(100% - 18px)}.toast{position:fixed;right:18px;bottom:22px;z-index:15;background:var(--ink);color:white;padding:10px 15px;border-radius:12px;max-width:calc(100% - 36px);font-weight:800}.toast:empty{display:none}button .icon{pointer-events:none}
+@media(max-width:1050px){.layout{grid-template-columns:170px minmax(0,1fr);gap:19px;padding-inline:18px}.top-inner{padding-inline:18px}.grid{grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr)}}
+@media(max-width:760px){.top-inner{padding:8px 12px;gap:7px}.brand{font-size:1rem;gap:6px}.brandmark{width:31px;height:31px}.actions{gap:6px}.actions select{padding:5px;min-height:40px;font-size:.83rem;max-width:105px}.avatar{width:40px;height:40px}.layout{display:block;padding:14px 12px calc(82px + env(safe-area-inset-bottom))}.side{display:none}.mobile{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;bottom:0;inset-inline:0;z-index:5;background:var(--white);border-top:2px solid var(--ink);padding:5px 6px calc(6px + env(safe-area-inset-bottom))}.mobile button{text-align:center;padding:3px 0;font-size:.76rem;line-height:1.25}.mobile .icon{display:block;font-size:17px}.grid{grid-template-columns:1fr}.hero{padding:15px 14px;min-height:163px;position:relative}.hero h1{font-size:clamp(1.75rem,7.4vw,2.4rem)}.hero p{font-size:.85rem}.hero .hero-copy{z-index:1}.art{width:240px;transform:scale(.48);position:absolute;right:3px;transform-origin:right center;top:0;opacity:.96}.hero .hero-copy{max-width:76%}.today-strip{display:grid;grid-auto-flow:column;grid-auto-columns:87%;grid-template-columns:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:3px}.today-strip>*{scroll-snap-align:start}.three.menu-grid{display:grid;grid-auto-columns:65%;grid-auto-flow:column;grid-template-columns:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.menu-grid>*{scroll-snap-align:start}.toast{bottom:76px}.card-head{padding:7px 10px}}
+@media(max-width:365px){.art{transform:scale(.38)}.two{grid-template-columns:1fr}.brand{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="layout"><aside class="side" id="side"></aside><main class="main" id="main" tabindex="-1"></main></div>
+<nav class="mobile" id="mobile" aria-label="手機導覽"></nav>
+<dialog id="entry" aria-labelledby="entry-title"></dialog><dialog id="profile" class="drawer" aria-labelledby="profile-title"></dialog><dialog id="extra" aria-labelledby="extra-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, mark => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[mark]));
+const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2);
+const key = 'classroom-lunch-prototype-v1';
+const localDate = (date = new Date()) => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+const day = localDate();
+const addDays = (date,n) => {const d=new Date(date+'T12:00:00+08:00');d.setUTCDate(d.getUTCDate()+n);return localDate(d)};
+const tomorrow = addDays(day,1);
+const weekday = date => new Intl.DateTimeFormat('zh-TW',{weekday:'long',timeZone:'Asia/Taipei'}).format(new Date(date+'T12:00:00+08:00'));
+const dateLabel = date => date.replaceAll('-','/')+' '+weekday(date);
+const cash = value => 'NT$'+Number(value).toLocaleString('zh-TW');
+const slot = (ids,names,prices) => names.map((name,i)=>({id:ids+'-'+i,name,price:prices[i]}));
+const people = [
+ {id:'s1',seat:1,name:'林小晴',role:'學員'},{id:'s2',seat:2,name:'陳品安',role:'學員'},
+ {id:'s3',seat:3,name:'許以柔',role:'學員'},{id:'s4',seat:4,name:'王子晨',role:'學員'},
+ {id:'s5',seat:5,name:'李宥希',role:'學員'},{id:'s6',seat:6,name:'張睿恩',role:'學員'},
+ {id:'ta',seat:null,name:'郭助教',role:'助教'},{id:'teacher',seat:null,name:'陳老師',role:'老師'}
+];
+const stores = [
+ ['禾日便當',8,['日式唐揚雞','照燒雞腿','胡麻時蔬飯'],[115,120,95]],
+ ['好食小廚',7,['香煎腿排','香菇雞肉飯','烤蔬菜餐盒'],[120,105,100]],
+ ['巷口小食堂',8,['滷雞腿飯','蒜香豬排'],[110,105]],
+ ['米香餐盒',10,['鹽麴雞胸','味噌烤鯖魚'],[125,130]],
+ ['木日健康餐',8,['迷迭香雞胸','綜合野菜餐盒'],[125,105]],
+ ['小島飯糰',10,['照燒雞飯糰組','鮭魚飯糰組'],[100,115]],
+ ['漫午食堂',8,['咖哩雞飯','咖哩野菜飯'],[115,95]],
+ ['好好麵舖',8,['紅燒牛肉麵','麻醬拌麵'],[145,90]],
+ ['暖日丼飯',8,['親子丼','豚肉丼'],[115,115]],
+ ['山茶蔬食',6,['蔬食排骨飯','栗南瓜餐盒'],[110,100]]
+].map(([name,min,items,prices],i)=>({id:'v'+i,name,min,closed:'週日',method:'LINE／電話（示範）',menu:slot('v'+i,items,prices)}));
+const scheduleSeed = [
+ ['星期一','介面設計與元件','陳老師'],['星期二','使用者研究','林老師'],['星期三','前端框架實作','陳老師'],
+ ['星期四','原型與互動設計','林老師'],['星期五','Vue 路由與專題實作','陳老師'],
+ ['星期六','專題補課與分組討論','陳老師']
+].map(([label,title,teacher])=>({label,title,teacher,ta:'郭助教',time:'09:00–16:00'}));
+const classesSeed=[{id:'c1',name:'UI/UX 與前端｜第 2 期',roster:people,schedule:scheduleSeed}];
+const otherSeed=[{id:'c2',name:'前端應用班',ta:'周助教',store:'v0',count:5},{id:'c3',name:'數位設計班',ta:'林助教',store:'v3',count:7}];
+let saved;
+try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+const db = saved ?? {classes:classesSeed,storeLibrary:stores,days:{},votes:{},plans:{},wishes:[],announcements:[],social:{},leaves:[]};
+let classId='c1', role='student', studentPreview='s1', page='home', section='discussion', adminTab='orders', scheduleView='week';
+let drawBusy=false, drawResult='', noRepeat=true, toastTimer;
+const views={student:['學員','s1'],duty:['值日生','s2'],ta:['助教','ta'],teacher:['老師','teacher']};
+const isStaff=()=>role==='ta'||role==='teacher';
+const currentClass=()=>db.classes.find(c=>c.id===classId);
+const roster=()=>currentClass().roster;
+const students=()=>roster().filter(p=>p.role==='學員').sort((a,b)=>a.seat-b.seat);
+const person=id=>roster().find(p=>p.id===id);
+const display=id=>person(id)?.name ?? '尚未安排';
+const me=()=>role==='duty'?person(state().duty)??students()[0]:
+ role==='student'?students().find(p=>p.id===studentPreview)??students()[0]:
+ roster().find(p=>p.id===views[role][1]&&p.role===views[role][0])??roster().find(p=>p.role===views[role][0]);
+const vendor=id=>db.storeLibrary.find(v=>v.id===id);
+const nextMonday=()=>addDays(day,((8-new Date(day+'T12:00:00+08:00').getUTCDay())%7)||7);
+const keyDay=(date=day)=>classId+'|'+date;
+const attendance=(id,date=day)=>{
+ const status=db.days[keyDay(date)]?.attendance[id]?.status;
+ if(status==='缺席'||status==='請假')return status;
+ if(db.leaves.some(l=>l.classId===classId&&l.date===date&&l.person===id&&l.status==='核准'))return '請假';
+ return status??'未簽到';
+};
+const journalEmpty=()=>({summary:'',reflection:'',collected:false});
+function record(){
+ const key=keyDay();
+ if(db.days[key])return db.days[key];
+ const seed=classId==='c1';
+ const signed=seed?Object.fromEntries(['s2','s3','s4','s5'].map(id=>[id,{status:'已簽到',time:'08:31'}])):{};
+ const orders=seed?['s1','s2','s3','s4'].map((id,i)=>({id:uid(),person:id,storeId:'v0',item:stores[0].menu[i%3].name,price:stores[0].menu[i%3].price,option:i===1?'飯少':'一般',note:i===2?'醬另外放':'',status:'已訂餐'})):[];
+ const planned=db.plans[classId]?.find(x=>x.date===day)?.storeId;
+ const previous=db.days[keyDay(addDays(day,-1))];
+ const rotation=previous?dutyAfter(previous.duty,day)??previous.duty:students()[1]?.id??students()[0]?.id;
+ const duty=rotation&&!isAway(rotation)&&person(rotation)?.role==='學員'?rotation:students().find(p=>!isAway(p.id))?.id;
+ return db.days[key]={date:day,attendance:signed,duty,originalDuty:duty,
+ storeId:planned??db.storeLibrary[0].id,orders:planned?[]:orders,journal:journalEmpty(),clock:'08:45',cutoff:'09:00',phase:'開放訂餐',sent:false,merge:null,notices:[],drawn:[]};
+}
+const state=()=>record();
+const active=()=>state().orders.filter(o=>o.status==='已訂餐'&&o.storeId===state().storeId);
+const own=()=>active().find(o=>o.person===me()?.id);
+const total=()=>active().reduce((sum,o)=>sum+o.price,0);
+const orderCount=()=>active().length+(state().merge?.count??0);
+const signedToday=()=>students().filter(p=>attendance(p.id)==='已簽到');
+const dutyMember=()=>!isStaff()&&me()?.id===state().duty;
+const canOrder=()=>['開放訂餐','補單中','重新選餐'].includes(state().phase);
+const isAway=id=>['缺席','請假'].includes(attendance(id));
+const missed=()=>active().filter(o=>isAway(o.person));
+function dutyAfter(id,date=day){
+ const list=students();const i=list.findIndex(p=>p.id===id);
+ return [...list.slice(i+1),...list.slice(0,i+1)].find(p=>!['缺席','請假'].includes(attendance(p.id,date))&&p.id!==id)?.id;
+}
+function updateDuty(){
+ const d=state();
+ if(!d.duty||isAway(d.duty))d.duty=d.duty?dutyAfter(d.duty):students().find(p=>!isAway(p.id))?.id;
+}
+const tomorrowDuty=()=>dutyAfter(state().duty??state().originalDuty,tomorrow)??(state().duty&&!['請假','缺席'].includes(attendance(state().duty,tomorrow))?state().duty:null);
+const scheduleFor=date=>currentClass().schedule.find(x=>x.label===weekday(date));
+const notice=(message,kind='班務',audience='all')=>state().notices.unshift({message,kind,audience,id:uid()});
+const visibleNotices=()=>state().notices.filter(n=>n.audience==='all'||isStaff()||n.audience===me()?.id);
+const save=()=>{try {localStorage.setItem(key,JSON.stringify(db));}catch {}};
+function toast(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2900)}
+function refresh(message){save();render();if(message)toast(message)}
+const btn=(label,action,cls='',value='',disabled=false)=>'<button type="button" class="btn '+cls+'" data-act="'+action+'" data-value="'+esc(value)+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>';
+const pill=(label,cls='')=>'<span class="pill '+cls+'">'+esc(label)+'</span>';
+const card=(title,body,{tone='',extra='',cls=''}={})=>'<section class="card '+cls+'"><div class="card-head '+tone+'"><h2>'+esc(title)+'</h2>'+extra+'</div><div class="pad">'+body+'</div></section>';
+const empty=message=>'<p class="empty">'+esc(message)+'</p>';
+const input=(label,name,{value='',type='text',required=false,min='',max='',placeholder=''}={})=>'<label>'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+(required?'required':'')+(min!==''?' min="'+min+'"':'')+(max!==''?' max="'+max+'"':'')+' placeholder="'+esc(placeholder)+'"></label>';
+const area=(label,name,value='',required=false)=>'<label>'+esc(label)+'<textarea name="'+name+'" '+(required?'required':'')+'>'+esc(value)+'</textarea></label>';
+const options=(values,pick)=>values.map(([value,label])=>'<option value="'+esc(value)+'" '+(String(value)===String(pick)?'selected':'')+'>'+esc(label)+'</option>').join('');
+const select=(label,name,values,pick)=>'<label>'+esc(label)+'<select name="'+name+'">'+options(values,pick)+'</select></label>';
+const form=(act,contents,label='儲存',value='')=>'<form class="stack compact" data-form="'+act+'" data-value="'+esc(value)+'">'+contents+'<button class="btn primary" type="submit">'+esc(label)+'</button></form>';
+const heading=(title,extra='')=>'<div class="headline"><h2>'+esc(title)+'</h2>'+extra+'</div>';
+const navList=[['home','⌂','班務首頁'],['lunch','▤','午餐訂購'],['schedule','▦','課表'],['social','☏','班級交流'],['wish','☆','店家許願'],['leave','☷','請假與通知'],['admin','⚙','班務後臺'],['draw','✦','課堂抽籤']];
+const allowed=id=>id==='draw'?role==='teacher':id==='admin'?isStaff():true;
+function navButton([id,icon,label],mobile=false){
+ const activePage=id===page||(id==='more'&&!['home','lunch','schedule','social'].includes(page));
+ return '<button class="'+(activePage?'active':'')+'" '+(activePage?'aria-current="page"':'')+' data-act="'+(id==='more'?'more':'go')+'" data-value="'+id+'"><span aria-hidden="true" class="icon">'+icon+'</span>'+esc(mobile&&id==='home'?'首頁':mobile&&id==='lunch'?'午餐':mobile&&id==='social'?'交流':label)+'</button>';
+}
+const art='<div class="art" aria-hidden="true"><span class="shadow"></span><span class="star s1">+</span><span class="star s2">+</span><span class="star s3">+</span><div class="box-art"><span class="seal">🍙</span></div><div class="chick"><i class="eyes"></i><i class="beak"></i><i class="feet"></i></div></div>';
+function peopleCard(date,id,title){
+ const sc=scheduleFor(date);
+ return card(title,'<p class="muted">'+esc(dateLabel(date))+'</p><div class="people spacer"><div><span>授課老師</span><b>'+esc(sc?.teacher??'尚無排課')+'</b></div><div><span>助教</span><b>'+esc(sc?.ta??roster().find(p=>p.role==='助教')?.name??'尚未安排')+'</b></div><div><span>值日生</span><b>'+esc(display(id))+'</b></div></div>',{tone:date===day?'blue':'green'});
+}
+function dutyCard(){
+ const d=state(),j=d.journal;
+ const body='<div class="spread"><span>10:00 收午餐錢</span>'+pill(j.collected?'已完成':'待完成',j.collected?'green':'')+'</div>'+
+ (dutyMember()?btn(j.collected?'改為待收款':'確認已收款','collect','yellow')+form('journal',area('當日課程摘要','summary',j.summary,true)+area('今日心得','reflection',j.reflection,true),'儲存值日紀錄'):'<p class="spacer muted">課程摘要與心得由當日值日生填寫。</p>');
+ return card('值日任務',body,{extra:pill(display(d.duty),'white')});
+}
+function menuCards(limit=Infinity){
+ return '<div class="three menu-grid">'+vendor(state().storeId).menu.slice(0,limit).map((dish,i)=>'<article class="card menu-card"><div class="pad"><div class="food c'+i%4+'" aria-hidden="true">'+['🍱','🍗','🥬','🍙'][i%4]+'</div><h3>'+esc(dish.name)+'</h3><div class="spread"><b>'+cash(dish.price)+'</b>'+(!isStaff()?btn(own()?.item===dish.name?'修改':'＋ 選餐','dish','primary',dish.id,!canOrder()||isAway(me()?.id)):'')+'</div></div></article>').join('')+'</div>';
+}
+function myMeal(){
+ const order=own();
+ return card('我的午餐',isStaff()?'<p class="muted">在班務後臺確認班級訂單。</p>'+btn('查看訂單','admin-go','primary','orders'):order?'<div class="line"><b>'+esc(order.item)+'</b><p class="muted">'+esc([order.option,order.note].filter(Boolean).join(' · '))+'</p></div><div class="spread line"><b>合計</b><b>'+cash(order.price)+'</b></div>'+btn('取消我的訂餐','cancel-own','danger','',!canOrder()):empty('今天還沒有點餐。')+btn('查看今日菜單','go','primary full','lunch'),{extra:pill(order?'1 份':'0 份','white'),cls:'accent'});
+}
+function noticesCard(){
+ const items=visibleNotices().map(n=>'<div class="line">'+pill(n.kind,n.kind==='停課'?'pink':'white')+' <span>'+esc(n.message)+'</span></div>');
+ return card('班務通知',items.join('')||empty('目前沒有新通知。'),{tone:'green'});
+}
+function home(){
+ const d=state();
+ return '<section class="hero"><div class="hero-copy">'+pill(dateLabel(day))+'<h1>今天班上忙什麼？</h1><p>'+esc(currentClass().name)+'</p><div class="row">'+btn('今日午餐','go','yellow','lunch')+pill(attendance(me()?.id),'white')+'</div></div>'+art+'</section>'+
+ '<div class="two today-strip">'+peopleCard(day,d.duty,'今日人員')+peopleCard(tomorrow,tomorrowDuty(),'明日人員')+'</div>'+
+ '<div class="grid spacer"><div class="stack"><section>'+heading('今日菜單',pill(vendor(d.storeId).name,'green'))+menuCards(3)+'</section>'+noticesCard()+'</div><div class="stack">'+myMeal()+dutyCard()+'</div></div>';
+}
+function voteState(){
+ const id=classId+'|'+nextMonday();
+ if(!db.votes[id])db.votes[id]={trial:false,status:'未結算',votes:classId==='c1'?{s2:'v1',s3:'v2'}:{}};
+ return db.votes[id];
+}
+function voting(){
+ const v=voteState(), plan=db.plans[classId]??[], open=weekday(day)==='星期五'||v.trial;
+ const myVote=v.votes[me()?.id];
+ const counts=Object.values(v.votes);
+ const sorted=db.storeLibrary.map(store=>({store,count:counts.filter(x=>x===store.id).length})).sort((a,b)=>b.count-a.count);
+ return card('週五店家投票','<div class="spread"><span>'+esc(nextMonday())+' 當週菜單</span>'+pill(v.status,'green')+'</div>'+
+ '<p class="muted spacer">已投 '+counts.length+'／'+students().length+' 人 · 原型低投票率門檻 50%</p>'+
+ (!isStaff()&&open&&v.status==='未結算'?form('vote',select('我的一票','vendor',db.storeLibrary.map(s=>[s.id,s.name]),myVote),'送出投票'):!open?'<p class="line">投票於星期五開放。</p>':'')+
+ (isStaff()?'<div class="row spacer">'+btn('模擬星期五','vote-trial','yellow','',v.trial)+btn('結算投票','vote-close','primary','',!open||v.status==='已排定')+(v.status==='待助教決策'?btn('手動選 5 家','vote-pick','yellow'):'')+'</div>':'')+
+ '<div class="spacer">'+sorted.filter(x=>x.count).map(x=>'<div class="spread line"><span>'+esc(x.store.name)+'</span><b>'+x.count+' 票</b></div>').join('')+'</div>'+
+ (plan.length?'<h3 class="spacer">已排定的午餐</h3>'+plan.map(x=>'<div class="spread line"><span>'+esc(dateLabel(x.date))+'</span><b>'+esc(vendor(x.storeId).name)+'</b></div>').join(''):''));
+}
+function lunch(){
+ const d=state(), v=vendor(d.storeId);
+ return '<div class="stack">'+heading('午餐訂購',pill(d.phase,d.phase==='補單中'?'pink':'green'))+
+ '<div class="banner '+(d.phase==='補單中'?'alert':'')+'"><b>'+esc(v.name)+'</b> · '+esc(d.cutoff)+' 截單 · 已訂 '+orderCount()+'／'+v.min+' 份'+(d.merge?'（含併團）':'')+'</div>'+
+ (['補單中','重新選餐'].includes(d.phase)?'<div class="banner alert">'+(d.phase==='補單中'?'外送份數不足，現正開放補單。':'店家已更換，請重新選擇今日午餐。')+'</div>':'')+
+ '<div class="grid"><div>'+menuCards()+'</div>'+myMeal()+'</div>'+voting()+'</div>';
+}
+function schedule(){
+ const entries=scheduleView==='day'?[scheduleFor(day)].filter(Boolean):currentClass().schedule;
+ return heading('課程表','<div class="row">'+btn('每週','schedule-view',scheduleView==='week'?'yellow':'','week')+btn('今日','schedule-view',scheduleView==='day'?'yellow':'','day')+'</div>')+
+ '<div class="two">'+(entries.map(x=>card(x.label,'<h3>'+esc(x.title)+'</h3><p class="muted">'+esc(x.time)+'</p><p>'+esc(x.teacher)+'　／　'+esc(x.ta)+'</p>',{tone:x.label===weekday(day)?'blue':'green'})).join('')||empty('今天尚無排課。'))+'</div>';
+}
+function menuFields(v){
+ return input('店家名稱','name',{value:v?.name,required:true})+input('公休日','closed',{value:v?.closed,required:true})+input('訂餐方式／聯絡資訊','method',{value:v?.method,required:true})+input('外送最低份數','min',{type:'number',value:v?.min??8,min:1,max:999,required:true})+area('餐點與價格（最多 10 行，每行使用 餐點｜價格）','menu',v?.menu.map(x=>x.name+'｜'+x.price).join('\n')??'雞腿飯｜110',true);
+}
+function wish(){
+ const entries=db.wishes.filter(x=>x.classId===classId&&(isStaff()||x.person===me()?.id));
+ return heading('午餐店家許願')+'<div class="grid">'+card('推薦一家店',form('wish',menuFields(),'提交審核'),{tone:'blue'})+
+ card(isStaff()?'本班許願紀錄':'我的許願紀錄',entries.map(w=>'<div class="line"><div class="spread"><b>'+esc(w.name)+'</b>'+pill(w.status,w.status==='已通過'?'green':w.status==='未通過'?'pink':'')+'</div><p class="muted">'+esc(w.closed)+' · '+esc(w.method)+'</p><p>'+esc(w.menu.map(m=>m.name).join('、'))+'</p>'+(isStaff()&&w.status==='待審核'?'<div class="row spacer">'+btn('通過並加入店家','wish-review','primary',w.id+'|yes')+btn('退回','wish-review','',w.id+'|no')+'</div>':'')+'</div>').join('')||empty('目前沒有許願紀錄。'))+'</div>';
+}
+function leave(){
+ const list=db.leaves.filter(x=>x.classId===classId&&(isStaff()||x.person===me()?.id));
+ return heading('請假與通知')+'<div class="grid"><div class="stack">'+(!isStaff()?card('提交請假',form('leave',select('請假日期','date',[[day,'今日 · 臨時請假'],[tomorrow,'明日 · 提前告知']],day)+area('事由','reason','',true),'送出請假'),{tone:'blue'}):'')+
+ card('請假紀錄',list.map(l=>'<div class="line"><div class="spread"><b>'+esc(dateLabel(l.date))+' · '+esc(display(l.person))+'</b>'+pill(l.status,l.status==='核准'?'green':'')+'</div><p class="prewrap">'+esc(l.reason)+'</p>'+(isStaff()&&l.status==='待確認'?'<div class="row spacer">'+btn('核准','leave-review','primary',l.id+'|yes')+btn('退回','leave-review','',l.id+'|no')+'</div>':'')+'</div>').join('')||empty('目前沒有請假紀錄。'))+'</div>'+noticesCard()+'</div>';
+}
+
+
+function socialState(){
+ if(!db.social[classId])db.social[classId]={threads:[{id:uid(),by:'s3',title:'Vue Router 路徑練習',body:'巢狀路由要如何顯示在父層頁面？',replies:[]}],chat:[{by:'s2',body:'大家早安！今天也有帶筆電喔。',time:'08:32'}],groups:[]};
+ return db.social[classId];
+}
+function social(){
+ const s=socialState();let content;
+ if(section==='discussion'){
+  content=card('新增課程主題',form('thread',input('主題','title',{required:true})+area('提問、程式碼或筆記','body','',true),'發布主題'),{tone:'blue'})+
+  s.threads.map(t=>card(t.title,'<p class="muted">'+esc(display(t.by))+'</p><p class="prewrap">'+esc(t.body)+'</p>'+
+   t.replies.map(r=>'<div class="message spacer"><b>'+esc(display(r.by))+'</b><p class="prewrap">'+esc(r.body)+'</p></div>').join('')+
+   '<div class="spacer">'+form('reply',input('回覆討論','body',{required:true}),'送出回覆',t.id)+'</div>')).join('');
+ }else if(section==='chat'){
+  content=card('班級聊天室','<div class="stack compact">'+s.chat.map(c=>'<div class="message"><div class="spread"><b>'+esc(display(c.by))+'</b><small>'+esc(c.time)+'</small></div><p class="prewrap">'+esc(c.body)+'</p></div>').join('')+
+   form('chat',input('訊息','body',{required:true}),'傳送訊息')+'</div>',{tone:'blue'});
+ }else{
+  content=card('發起下午茶揪團',form('group',input('揪團名稱','title',{required:true})+input('截止時間','deadline',{type:'time',value:'14:30',required:true})+area('品項（每行一個）','items','茉莉綠茶\n珍珠奶茶',true),'發布揪團'),{tone:'blue'})+
+  (s.groups.map(g=>{
+    const closed=state().clock>=g.deadline||g.closed;
+    const joined=g.joins[me()?.id];
+    return card(g.title,'<div class="spread"><span>'+esc(g.deadline)+' 截止</span>'+pill(closed?'已截止':'開放跟團',closed?'pink':'green')+'</div>'+
+     g.items.map((item,i)=>'<div class="line spread"><span>'+esc(item)+'</span><b>'+Object.values(g.joins).filter(j=>j===i).length+' 份</b></div>').join('')+
+     (!closed?form('join',select('我的品項','item',g.items.map((x,i)=>[i,x]),joined),joined===undefined?'加入揪團':'修改跟團',g.id):'')+
+     (!closed&&(g.by===me()?.id||isStaff())?btn('關閉揪團','group-close','yellow',g.id):''));
+  }).join('')||empty('目前沒有揪團。'));
+ }
+ return heading('班級交流')+'<div class="stack"><div class="tabs">'+[['discussion','課程討論版'],['chat','閒聊聊天室'],['group','下午茶揪團']].map(([key,label])=>btn(label,'social-tab',section===key?'selected':'',key)).join('')+'</div>'+content+'</div>';
+}
+function summary(){
+ const d=state();
+ return [dateLabel(day)+'｜'+currentClass().name+'｜'+vendor(d.storeId).name,...active().map((o,i)=>(i+1)+'. '+display(o.person)+' '+o.item+'（'+[o.option,o.note].filter(Boolean).join('／')+'） '+cash(o.price)),
+ '本班 '+active().length+' 份，合計 '+cash(total()),...(d.merge?['併團 '+d.merge.name+' '+d.merge.count+' 份（對方助教 '+d.merge.ta+'），兩班共 '+orderCount()+' 份。對方品項與價款由對方助教確認。']:[])].join('\n');
+}
+function ordersPanel(){
+ const d=state(),v=vendor(d.storeId), shorts=orderCount()<v.min;
+ const nearby=otherSeed.map(o=>'<div class="line"><div class="spread"><b>'+esc(o.name)+'</b>'+pill(o.store===d.storeId?'同一家店':'不同店家',o.store===d.storeId?'green':'white')+'</div><p class="muted">'+esc(o.ta)+' · '+esc(vendor(o.store).name)+' · '+o.count+' 份</p>'+btn(d.merge?.id===o.id?'已併團':'確認跨班併團','merge','yellow',o.id,o.store!==d.storeId||Boolean(d.merge)||d.sent||d.phase==='已結單')+'</div>').join('');
+ return '<div class="grid"><div class="stack">'+card('今日訂單彙整','<div class="spread"><b>'+active().length+' 份 · '+cash(total())+'</b>'+pill(d.phase,'green')+'</div><label class="spacer">店家訂購摘要<textarea id="summary" class="order-text" readonly>'+esc(summary())+'</textarea></label><div class="row spacer">'+btn('一鍵複製訂單','copy','primary')+btn(d.sent?'已向店家送單':'標記已向店家送單','sent','yellow','',d.sent||shorts||d.phase==='已流單')+'</div>',{tone:'blue'})+
+ card('缺席 × 已訂餐',missed().map(o=>'<div class="spread line"><div><b>'+esc(display(o.person))+'</b><small> · '+esc(o.item)+'</small></div>'+btn('取消餐點','cancel-missed','danger',o.id,!d.sent)+'</div>').join('')||empty('目前沒有符合條件的學員。'),{extra:d.sent?pill('已向店家訂餐','green'):pill('送單後可取消','white')})+'</div><div class="stack">'+
+ card('9:00 外送門檻','<p><b>'+orderCount()+'／'+v.min+' 份</b> · '+esc(d.clock)+' · '+esc(d.phase)+'</p><div class="row spacer">'+btn('08:45 預警','clock','yellow','08:45')+btn('09:00 檢查','clock','primary','09:00')+btn('09:15 結算','clock','','09:15')+'</div><div class="row spacer">'+btn('開放補單','reopen','yellow','',d.sent||!shorts||d.phase==='已流單')+btn('切換備用店家','backup','danger')+'</div>')+
+ card('跨班午餐與併團',nearby,{tone:'green'})+'</div></div>';
+}
+function attendancePanel(){
+ const d=state();
+ const list=students().map(p=>'<div class="spread line"><div><b>'+String(p.seat).padStart(2,'0')+' '+esc(p.name)+'</b> '+(p.id===d.duty?pill('今日值日','green'):'')+'<p class="muted">'+esc(attendance(p.id))+(d.attendance[p.id]?.time?' · '+esc(d.attendance[p.id].time):'')+'</p></div><div class="row">'+btn('設為缺席','attendance','danger',p.id+'|缺席',attendance(p.id)==='缺席')+btn('恢復出席','attendance','',p.id+'|已簽到',attendance(p.id)==='已簽到')+'</div></div>').join('');
+ return '<div class="grid">'+card('出缺勤比對',list||empty('本班還沒有學員。'),{tone:'blue',extra:pill(signedToday().length+' 人已簽到','white')})+
+ '<div class="stack">'+peopleCard(day,d.duty,'今日值日安排')+peopleCard(tomorrow,tomorrowDuty(),'明日值日安排')+
+ card('隔日協作','<div class="row">'+btn('提醒明日老師點餐','remind','primary','teacher',!scheduleFor(tomorrow))+btn('提醒明日值日生','remind','yellow','duty',!tomorrowDuty())+'</div><p class="muted spacer">沒有排課的日期會顯示待排課。</p>')+
+ card('值日紀錄','<p class="prewrap">'+esc(d.journal.summary||'課程摘要待填')+'</p><p class="prewrap">'+esc(d.journal.reflection||'心得待填')+'</p><p class="muted">'+(d.journal.collected?'已收午餐錢':'待收午餐錢')+'</p>')+'</div></div>';
+}
+function rosterPanel(){
+ const rows=roster().map(p=>'<div class="spread line"><div><b>'+esc(p.name)+'</b><p class="muted">'+esc(p.role)+(p.seat?' · '+p.seat+' 號':'')+'</p></div>'+btn('編輯資料','edit-person','',p.id)+'</div>').join('');
+ return '<div class="grid">'+card('班級與學員名單','<div class="row">'+btn('新增成員','edit-person','primary')+btn('建立班級','new-class','yellow')+'</div>'+rows,{tone:'blue'})+
+ card('切換管理班級',form('class',select('班級','classId',db.classes.map(c=>[c.id,c.name]),classId),'切換班級')+form('class-name',input('班級名稱','name',{value:currentClass().name,required:true}),'更新名稱'))+'</div>';
+}
+function storePanel(){
+ return '<div class="grid">'+card('正式店家菜單','<p class="muted">首批為原型示範店家。</p>'+db.storeLibrary.map(v=>'<div class="spread line"><div><b>'+esc(v.name)+'</b><p class="muted">'+v.menu.length+' 道 · '+v.min+' 份外送 · '+esc(v.closed)+'</p></div>'+btn('編輯菜單','edit-store','',v.id)+'</div>').join(''),{tone:'blue'})+
+ card('新增外送店家',form('vendor',menuFields(),'新增店家')+'<div class="spacer">'+btn('前往許願審核','go','yellow','wish')+'</div>')+'</div>';
+}
+function publishPanel(){
+ return '<div class="grid">'+card('發布班務公告',form('announce',select('公告類型','kind',[['班務','班務提醒'],['停課','天災即時停課']],null)+area('公告內容','message','',true),'發布至班級通知'),{tone:'blue'})+noticesCard()+'</div>';
+}
+function schedulePanel(){
+ return '<div class="two">'+currentClass().schedule.map(x=>card(x.label,form('schedule',input('課程','title',{value:x.title,required:true})+input('老師','teacher',{value:x.teacher,required:true})+input('助教','ta',{value:x.ta,required:true})+input('時間','time',{value:x.time,required:true}),'更新課表',x.label),{tone:'green'})).join('')+'</div>';
+}
+const adminPages={orders:ordersPanel,attend:attendancePanel,roster:rosterPanel,stores:storePanel,schedule:schedulePanel,notices:publishPanel};
+function admin(){
+ if(!isStaff())return home();
+ return heading('班務後臺',pill(views[role][0],'green'))+'<div class="stack"><div class="tabs">'+[['orders','訂單與異常'],['attend','出缺勤與值日'],['roster','班級與權限'],['stores','店家與菜單'],['schedule','課表編輯'],['notices','公告管理']].map(([key,label])=>btn(label,'admin-tab',adminTab===key?'selected':'',key)).join('')+'</div>'+adminPages[adminTab]()+'</div>';
+}
+function draw(){
+ if(role!=='teacher')return home();
+ const candidates=signedToday();const past=state().drawn;
+ return heading('課堂隨機抽籤',pill('老師專用','green'))+'<div class="grid">'+card('抽一位同學回答','<div class="result '+(drawBusy?'spinning':'')+'" id="draw-result" aria-live="polite">'+esc(drawResult||'準備抽籤')+'</div><label class="check spacer"><input id="no-repeat" type="checkbox" '+(noRepeat?'checked':'')+' '+(drawBusy?'disabled':'')+'> 排除已抽過的學員</label><div class="row spacer">'+btn('開始抽籤','draw','primary','',drawBusy||!candidates.some(p=>!noRepeat||!past.includes(p.id)))+btn('全班重抽','draw-reset','yellow','',drawBusy)+'</div>',{tone:'blue'})+
+ card('今日已簽到名單',candidates.map(p=>'<div class="spread line"><span>'+p.seat+' 號 '+esc(p.name)+'</span>'+(past.includes(p.id)?pill('已抽中','green'):'')+'</div>').join('')||empty('今天還沒有已簽到學員。'),{extra:pill(candidates.length+' 人','white')})+'</div>';
+}
+function render(){
+ const title=views[role][0];
+ $('top').innerHTML='<div class="top-inner"><div class="brand"><span class="brandmark" aria-hidden="true">🐥</span>班級點餐機</div><div class="actions"><select aria-label="預覽角色" data-role>'+options(Object.entries(views).map(([id,[label]])=>[id,label+'視角']),role)+'</select><button class="avatar" aria-label="個人中心" data-act="profile"></button></div></div>';
+ const visible=navList.filter(([id])=>allowed(id));
+ $('side').innerHTML='<div class="class-card">'+esc(currentClass().name)+'<small>'+esc(title)+'視角 · 原型展示</small></div><nav class="nav" aria-label="桌面導覽">'+visible.map(n=>navButton(n)).join('')+'</nav>';
+ $('mobile').innerHTML=[...visible.slice(0,4),['more','☰','更多']].map(n=>navButton(n,true)).join('');
+ $('main').innerHTML=({home,lunch,schedule,social,wish,leave,admin,draw}[page]??home)();
+}
+function dialog(id,title,subtitle,body,close=true){
+ const box=$(id);
+ box.innerHTML='<div class="dialog-top"><div class="spread"><h2 id="'+id+'-title">'+esc(title)+'</h2>'+(close?btn('關閉','close','',id):'')+'</div>'+(subtitle?'<p>'+esc(subtitle)+'</p>':'')+'</div><div class="dialog-body stack">'+body+'</div>';
+ if(!box.open)box.showModal();
+}
+function showEntry(){
+ const dateStatus=attendance(me()?.id);
+ const signed=Boolean(state().attendance[me()?.id]?.time);
+ dialog('entry','今日上線簽到',dateLabel(day),' <div class="two">'+peopleCard(day,state().duty,'今日')+peopleCard(tomorrow,tomorrowDuty(),'明日')+'</div>'+
+ '<div class="spread"><b>'+esc(me()?.name??views[role][0])+'</b>'+pill(dateStatus,signed?'green':'white')+'</div>'+
+ btn(signed||isAway(me()?.id)?'進入班務首頁':'立即打卡簽到','check-in','primary full'),false);
+}
+function showProfile(){
+ const p=me();
+ const history=Object.values(db.days).filter(d=>db.days[keyDay(d.date)]===d);
+ const log=history.flatMap(d=>d.orders.filter(o=>o.person===p?.id).map(o=>'<div class="line"><b>'+esc(o.item)+' · '+cash(o.price)+'</b><p class="muted">'+esc(d.date)+' · '+esc(o.status)+'</p></div>'));
+ const att=history.filter(d=>d.attendance[p?.id]||attendance(p?.id,d.date)!=='未簽到').map(d=>'<div class="spread line"><span>'+esc(d.date)+'</span><b>'+esc(attendance(p?.id,d.date))+'</b></div>');
+ const duties=history.filter(d=>d.duty===p?.id).map(d=>'<div class="line"><b>'+esc(d.date)+'</b><p class="muted">'+(d.journal.collected?'已收款':'待收款')+' · '+(d.journal.summary?'已寫課程摘要':'待填課程摘要')+'</p></div>');
+ dialog('profile','個人中心',currentClass().name,card(p?.name??views[role][0],'<p>'+esc(p?.seat?'座號 '+p.seat:'班務人員')+'</p>'+pill(views[role][0],'green'),{tone:'green'})+
+ '<label>切換預覽角色<select data-role>'+options(Object.entries(views).map(([id,[label]])=>[id,label]),role)+'</select></label>'+
+ (role==='student'?'<label>切換示範學員<select data-student>'+options(students().map(s=>[s.id,s.seat+' 號 '+s.name]),p?.id)+'</select></label>':'')+
+ card('出缺勤紀錄',att.join('')||empty('目前沒有紀錄。'))+card('值日紀錄',duties.join('')||empty('目前沒有紀錄。'))+
+ card('個人歷史訂單',log.join('')||empty('目前沒有紀錄。'))+btn('登出預覽','logout','danger full'));
+}
+const extra=(title,body,subtitle='')=>dialog('extra',title,subtitle,body);
+function jump(id){
+ if(!allowed(id))return;
+ page=id;render();window.scrollTo(0,0);$('main').focus({preventScroll:true});
+}
+function setRole(next){
+ if(!views[next]||drawBusy)return;
+ for(const id of ['profile','extra','entry'])$(''+id).close();
+ classId=isStaff()&&['ta','teacher'].includes(next)?classId:'c1';
+ role=next;drawResult='';jump('home');showEntry();
+}
+
+
+function validMenu(data){
+ const rows=data.menu.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const entries=rows.map(row=>row.split(/[｜|]/).map(x=>x.trim()));
+ if(rows.length<1||rows.length>10||entries.some(x=>x.length!==2||!x[0]||!/^\d+$/.test(x[1])||+x[1]<1||+x[1]>10000))throw Error('請輸入 1 至 10 道餐點，格式為「餐點｜正整數價格」。');
+ if(new Set(entries.map(x=>x[0])).size!==entries.length)throw Error('餐點名稱請勿重複。');
+ const min=Number(data.min);
+ if(!Number.isInteger(min)||min<1||min>999)throw Error('請填寫有效的最低外送份數。');
+ return {name:data.name,closed:data.closed,method:data.method,min,menu:entries.map(([name,price])=>({id:uid(),name,price:+price}))};
+}
+function publishPlan(ids){
+ const picks=[...ids];
+ for(let i=picks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]]}
+ db.plans[classId]=picks.map((storeId,i)=>({date:addDays(nextMonday(),i),storeId}));
+ voteState().status='已排定';
+ notice('下週午餐店家已排定，請到午餐頁查看。','投票');
+}
+const adminActions=new Set(['admin-go','clock','sent','copy','reopen','merge','backup','cancel-missed','attendance','remind','edit-person','new-class','edit-store','wish-review','leave-review','vote-trial','vote-close','vote-pick','admin-tab']);
+function requireStudent(){if(isStaff()||!me())throw Error('請切換至學員視角操作。')}
+function orderAllowed(){requireStudent();if(!canOrder()||isAway(me().id))throw Error('目前無法變更訂餐。')}
+function closeExtra(){if($('extra').open)$('extra').close()}
+function voteReason(){
+ const votes=Object.entries(voteState().votes).filter(([id])=>person(id)?.role==='學員').map(([,vendor])=>vendor);
+ const sorted=db.storeLibrary.map(s=>[s.id,votes.filter(x=>x===s.id).length]).sort((a,b)=>b[1]-a[1]);
+ if(votes.length/Math.max(students().length,1)<.5)return {reason:'投票率低於 50%，請決定下週 5 家店。',sorted};
+ if(sorted.length<5||!sorted[4][1]||(sorted[5]&&sorted[4][1]===sorted[5][1]))return {reason:'前五名不足或第五名同票，請決定下週 5 家店。',sorted};
+ return {sorted};
+}
+function notifyOnce(message,kind){
+ if(!state().notices.some(n=>n.message===message&&n.kind===kind))notice(message,kind);
+}
+function checkThreshold(time){
+ const d=state(); d.clock=time;
+ if(d.sent||d.phase==='已流單'||d.phase==='已結單')return;
+ const enough=orderCount()>=vendor(d.storeId).min;
+ if(time==='08:45'&&!enough)notifyOnce('距離 09:00 截單，今日午餐還沒達到最低外送份數。','外送預警');
+ if(time==='09:00'){
+  if(enough)d.phase='已結單';
+  else {d.phase='補單中';d.cutoff='09:15';notifyOnce('今日午餐外送份數不足，請於 09:15 前補單。','補單');}
+ }
+ if(time==='09:15'){
+  d.phase=enough?'已結單':'已流單';
+  if(!enough){for(const o of active())o.status='流單';notice('補單截止，今日午餐因份數不足取消外送。','流單');}
+ }
+}
+function changeDuty(){
+ const prior=state().duty;
+ updateDuty();
+ if(prior!==state().duty)notice(state().duty?'值日調整，由 '+display(state().duty)+' 接任。':'目前沒有可替補的值日生。','值日');
+}
+async function clickAction(act,val){
+ if(adminActions.has(act)&&!isStaff())return;
+ const d=state(), p=me();
+ switch(act){
+ case 'go':closeExtra();jump(val);return;
+ case 'close':$(val).close();return;
+ case 'more':extra('更多功能','<div class="stack compact">'+navList.slice(4).filter(([id])=>allowed(id)).map(n=>btn(n[2],'go','',n[0])).join('')+'</div>');return;
+ case 'profile':showProfile();return;
+ case 'logout':$('profile').close();setRole('student');toast('已登出預覽。');return;
+ case 'check-in':
+  if(p&&!d.attendance[p.id]?.time&&!isAway(p.id))d.attendance[p.id]={status:'已簽到',time:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'}).format(new Date())};
+  $('entry').close();refresh();return;
+ case 'collect':
+  if(!dutyMember())return;
+  d.journal.collected=!d.journal.collected;refresh('值日任務已更新。');return;
+ case 'dish':{
+  orderAllowed(); const dish=vendor(d.storeId).menu.find(x=>x.id===val); if(!dish)return;
+  const old=own();extra('選擇午餐',form('dish',select('客製選項','option',[['一般','一般'],['飯少','飯少'],['不要辣','不要辣'],['飯少、不辣','飯少、不辣']],old?.option)+input('其他備註','note',{value:old?.note,placeholder:'例如 醬另外放'}),'確認訂餐',dish.id),dish.name+' · '+cash(dish.price));return;
+ }
+ case 'cancel-own':
+  orderAllowed();if(own())own().status='自行取消';refresh('已取消你的午餐。');return;
+ case 'schedule-view':scheduleView=val;render();return;
+ case 'social-tab':section=val;render();return;
+ case 'group-close':{
+  const g=socialState().groups.find(x=>x.id===val);
+  if(g&&(g.by===p?.id||isStaff())){g.closed=true;refresh('揪團已關閉。')}return;
+ }
+ case 'admin-tab':adminTab=val;render();return;
+ case 'admin-go':adminTab=val;jump('admin');return;
+ case 'clock':checkThreshold(val);refresh('已檢查 '+val+' 外送門檻。');return;
+ case 'reopen':
+  if(!d.sent&&d.phase!=='已流單'&&orderCount()<vendor(d.storeId).min){d.phase='補單中';d.cutoff='09:15';notifyOnce('今日午餐外送份數不足，請於 09:15 前補單。','補單');refresh('已開放補單。')}return;
+ case 'merge':{
+  const other=otherSeed.find(o=>o.id===val&&o.store===d.storeId);
+  if(!other||d.merge||d.sent||['已結單','已流單'].includes(d.phase))return;
+  d.merge={...other};notice('已與'+other.name+'確認併團，合計 '+orderCount()+' 份。','併團');refresh('跨班併團已確認。');return;
+ }
+ case 'backup':
+  extra('切換備用店家','<p class="banner alert">原店家餐點會保留在歷史紀錄，學員會收到重新選餐通知。若前一店已送單，請先聯絡店家確認撤單。</p>'+
+   form('backup',select('備用外送店家','storeId',db.storeLibrary.filter(s=>s.id!==d.storeId).map(s=>[s.id,s.name])),'確認切換並通知'));return;
+ case 'sent':
+  if(d.sent||orderCount()<vendor(d.storeId).min||d.phase==='已流單')return;
+  d.sent=true;d.phase='已結單';refresh('已標記向店家送單。');return;
+ case 'copy':{
+  const text=summary();
+  try{await navigator.clipboard.writeText(text);toast('已複製訂單。')}
+  catch{const box=$('summary');box.focus();box.select();if(document.execCommand?.('copy'))toast('已複製訂單。');else toast('訂單文字已選取，可使用 Ctrl+C 或長按複製。')}
+  return;
+ }
+ case 'cancel-missed':{
+  const order=missed().find(o=>o.id===val);
+  if(!d.sent||!order)return;
+  order.status='缺席取消';notice('助教已將你的今日午餐標記為取消。','訂餐',order.person);refresh('已取消 '+display(order.person)+' 的餐點，總額已更新。');return;
+ }
+ case 'attendance':{
+  const [id,status]=val.split('|');if(person(id)?.role!=='學員'||!['已簽到','缺席'].includes(status))return;
+  if(status==='已簽到'&&db.leaves.some(l=>l.classId===classId&&l.date===day&&l.person===id&&l.status==='核准'))throw Error('這位同學今日已有核准請假紀錄。');
+  d.attendance[id]=status==='缺席'?{status}:{status,time:d.clock};
+  changeDuty();refresh('已更新出缺勤並比對訂單。');return;
+ }
+ case 'remind':{
+  const sc=scheduleFor(tomorrow), recipient=val==='teacher'?sc?.teacher:display(tomorrowDuty());
+  if(!recipient)return;
+  const target=val==='teacher'?roster().find(p=>p.role==='老師'&&p.name===recipient)?.id:tomorrowDuty();
+  notice('提醒 '+recipient+' 明日'+(val==='teacher'?'預先登記午餐。':'提前準備值日。'),'隔日協作',target??'staff');refresh('已建立隔日提醒。');return;
+ }
+ case 'edit-person':{
+  const personInfo=person(val);
+  extra(personInfo?'編輯成員':'新增成員',form('person',input('姓名','name',{value:personInfo?.name,required:true})+select('權限','role',[['學員','學員'],['助教','助教'],['老師','老師']],personInfo?.role)+input('學員座號','seat',{value:personInfo?.seat??'',type:'number',min:1,max:999}),'儲存成員',val));return;
+ }
+ case 'new-class':extra('建立班級',form('new-class',input('班級名稱','name',{required:true}),'建立'));return;
+ case 'edit-store':{const v=vendor(val);if(v)extra('編輯店家',form('vendor',menuFields(v),'儲存店家',v.id));return;}
+ case 'wish-review':{
+  const [id,choice]=val.split('|'),w=db.wishes.find(x=>x.id===id&&x.classId===classId&&x.status==='待審核');if(!w)return;
+  if(choice==='yes'){if(db.storeLibrary.some(v=>v.name===w.name))throw Error('正式店家已有同名紀錄。');db.storeLibrary.push({id:uid(),name:w.name,menu:w.menu,method:w.method,closed:w.closed,min:w.min});}
+  w.status=choice==='yes'?'已通過':'未通過';notice('「'+w.name+'」許願'+w.status+'。','許願審核',w.person);refresh(w.status);return;
+ }
+ case 'leave-review':{
+  const [id,choice]=val.split('|');const l=db.leaves.find(x=>x.id===id&&x.classId===classId&&x.status==='待確認');if(!l)return;
+  l.status=choice==='yes'?'核准':'退回';
+  if(l.date===day&&choice==='yes'){d.attendance[l.person]={status:'請假'};changeDuty();}
+  notice(dateLabel(l.date)+' 的請假已'+l.status+'。','請假',l.person);refresh('請假已'+l.status+'。');return;
+ }
+ case 'vote-trial':voteState().trial=true;refresh('週五投票演練已開啟。');return;
+ case 'vote-close':{
+  if((weekday(day)!=='星期五'&&!voteState().trial)||voteState().status==='已排定')return;
+  const {reason,sorted}=voteReason();
+  if(reason){voteState().status='待助教決策';refresh(reason);}
+  else {publishPlan(sorted.slice(0,5).map(x=>x[0]));refresh('已隨機分配下週一到五店家。');}
+  return;
+ }
+ case 'vote-pick':
+  if(voteState().status!=='待助教決策')return;
+  extra('決定下週 5 家店',form('vote-pick',db.storeLibrary.map(v=>'<label class="check"><input type="checkbox" name="pick" value="'+esc(v.id)+'"> '+esc(v.name)+'</label>').join(''),'排定下週菜單'));return;
+ case 'draw-reset':
+  if(role==='teacher'&&!drawBusy){d.drawn=[];drawResult='準備抽籤';refresh('已清空本班抽籤紀錄。');}return;
+ case 'draw':{
+  if(role!=='teacher'||drawBusy)return;
+  const pool=signedToday().filter(x=>!noRepeat||!d.drawn.includes(x.id));if(!pool.length)return;
+  drawBusy=true;render();const random=()=>pool[Math.floor(Math.random()*pool.length)];
+  const interval=setInterval(()=>{const el=$('draw-result');if(el)el.textContent=random().name},100);
+  setTimeout(()=>{clearInterval(interval);const winner=random();if(!d.drawn.includes(winner.id))d.drawn.push(winner.id);drawResult=winner.seat+' 號 '+winner.name;drawBusy=false;refresh('抽出 '+winner.name);},matchMedia('(prefers-reduced-motion: reduce)').matches?220:1250);return;
+ }
+ }
+}
+const staffForms=new Set(['announce','schedule','person','vendor','class','class-name','new-class','backup','vote-pick']);
+function submitAction(formEl){
+ const act=formEl.dataset.form,val=formEl.dataset.value;
+ if(staffForms.has(act)&&!isStaff())return;
+ const fields=new FormData(formEl);
+ const data=Object.fromEntries([...fields].map(([k,v])=>[k,v.trim()]));
+ for(const el of formEl.querySelectorAll('[required]'))if(!String(data[el.name]??'').trim())throw Error('請填寫必填欄位。');
+ const d=state(), p=me();let message;
+ switch(act){
+ case 'dish':{
+  orderAllowed();const dish=vendor(d.storeId).menu.find(x=>x.id===val);if(!dish)return;
+  const row={person:p.id,storeId:d.storeId,item:dish.name,price:dish.price,option:data.option,note:data.note,status:'已訂餐'};
+  const old=own();if(old)Object.assign(old,row);else d.orders.push({id:uid(),...row});message='你的午餐已更新。';break;
+ }
+ case 'journal':
+  if(!dutyMember())return;
+  Object.assign(d.journal,{summary:data.summary,reflection:data.reflection});message='值日摘要與心得已儲存。';break;
+ case 'wish':{
+  requireStudent();const v=validMenu(data);
+  if(db.wishes.some(w=>w.classId===classId&&w.person===p.id&&w.name===v.name&&w.status==='待審核'))throw Error('這家店已在待審核清單。');
+  db.wishes.unshift({id:uid(),classId,person:p.id,status:'待審核',...v});message='許願已送出，等待助教審核。';break;
+ }
+ case 'vendor':{
+  const v=validMenu(data);const old=vendor(val);
+  if(db.storeLibrary.some(s=>s.id!==val&&s.name===v.name))throw Error('已有同名店家。');
+  if(old)Object.assign(old,v);else db.storeLibrary.push({id:uid(),...v});message='店家菜單已儲存。';break;
+ }
+ case 'leave':
+  requireStudent();
+  if(![day,tomorrow].includes(data.date))return;
+  if(db.leaves.some(l=>l.classId===classId&&l.date===data.date&&l.person===p.id&&l.status!=='退回'))throw Error('你已提交這一天的請假。');
+  db.leaves.unshift({id:uid(),classId,person:p.id,status:'待確認',...data});message='請假已送出，等待助教確認。';break;
+ case 'announce':
+  if(!['班務','停課'].includes(data.kind))return;
+  notice(data.message,data.kind);db.announcements.unshift({id:uid(),classId,date:day,by:p?.id,...data});message='已發布至原型的班級通知。';break;
+ case 'thread':
+  if(!p)return;socialState().threads.unshift({id:uid(),by:p.id,...data,replies:[]});message='主題已發布。';break;
+ case 'reply':{
+  const thread=socialState().threads.find(t=>t.id===val);
+  if(!thread||!p)return;thread.replies.push({by:p.id,body:data.body});message='已回覆。';break;
+ }
+ case 'chat':
+  if(!p)return;socialState().chat.push({by:p.id,body:data.body,time:d.clock});message='訊息已加入聊天室。';break;
+ case 'group':{
+  if(!p)return;const items=[...new Set(data.items.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+  if(!items.length||items.length>20||data.deadline<=d.clock)throw Error('請輸入 1 到 20 個品項，並設定晚於模擬時間 '+d.clock+' 的截止時間。');
+  socialState().groups.unshift({id:uid(),by:p.id,title:data.title,deadline:data.deadline,items,joins:{}});message='揪團已發布。';break;
+ }
+ case 'join':{
+  const g=socialState().groups.find(x=>x.id===val), item=Number(data.item);
+  if(!g||g.closed||d.clock>=g.deadline||!p||!g.items[item])return;
+  g.joins[p.id]=item;message='你的揪團品項已更新。';break;
+ }
+ case 'vote':
+  requireStudent();
+  if((weekday(day)!=='星期五'&&!voteState().trial)||voteState().status!=='未結算'||!vendor(data.vendor))return;
+  voteState().votes[p.id]=data.vendor;message='已記錄你的一票。';break;
+ case 'vote-pick':{
+  if(voteState().status!=='待助教決策')return;
+  const ids=[...new Set(fields.getAll('pick'))];
+  if(ids.length!==5||ids.some(x=>!vendor(x)))throw Error('請勾選剛好 5 家有效店家。');
+  publishPlan(ids);message='已隨機分配下週一到五店家。';break;
+ }
+ case 'backup':
+  if(!vendor(data.storeId)||data.storeId===d.storeId)return;
+  for(const o of active())o.status='店休取消';
+  d.storeId=data.storeId;d.merge=null;d.sent=false;d.phase='重新選餐';d.cutoff='09:15';d.journal.collected=false;
+  notice('原店家臨時公休，今日改為「'+vendor(d.storeId).name+'」，請於 '+d.cutoff+' 前重新選餐。','店休','all');message='備用店家已切換，重新選餐通知已發布。';break;
+ case 'person':{
+  const old=person(val);const seat=data.role==='學員'?Number(data.seat):null;
+  if(!['學員','助教','老師'].includes(data.role))return;
+  if(data.role==='學員'&&(!Number.isInteger(seat)||seat<1||roster().some(x=>x.seat===seat&&x.id!==val)))throw Error('請填寫未使用的正整數座號。');
+  if(old&&old.role!==data.role&&Object.values(views).some(x=>x[1]===old.id)&&old.role!=='學員'&&old.id===p?.id)throw Error('請以另一個管理角色編輯目前登入的示範帳號權限。');
+  const wasDuty=old?.id===d.duty;
+  const newData={name:data.name,role:data.role,seat};
+  if(old)Object.assign(old,newData);else roster().push({id:uid(),...newData});
+  if(wasDuty&&data.role!=='學員')d.duty=null;
+  changeDuty();message='班級成員已儲存。';break;
+ }
+ case 'class':
+  if(db.classes.some(c=>c.id===data.classId)){classId=data.classId;drawResult='';message='已切換班級。';}break;
+ case 'class-name':currentClass().name=data.name;message='班級名稱已更新。';break;
+ case 'new-class':{
+  if(db.classes.some(c=>c.name===data.name))throw Error('已有同名班級。');
+  classId=uid();db.classes.push({id:classId,name:data.name,roster:people.filter(p=>p.role!=='學員').map(p=>({...p})),schedule:scheduleSeed.map(s=>({...s}))});message='班級已建立。';break;
+ }
+ case 'schedule':{
+  const s=currentClass().schedule.find(x=>x.label===val);if(!s)return;
+  Object.assign(s,data);message='課表已更新。';break;
+ }
+ default:return;
+ }
+ closeExtra();refresh(message);
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-act]');if(!button)return;
+ clickAction(button.dataset.act,button.dataset.value).catch(err=>toast(err.message));
+});
+document.addEventListener('change',event=>{
+ const el=event.target;
+ if(el.matches('[data-role]'))setRole(el.value);
+ if(el.matches('[data-student]')&&role==='student'&&students().some(p=>p.id===el.value)){studentPreview=el.value;$('profile').close();render();showEntry();}
+ if(el.id==='no-repeat'){noRepeat=el.checked;render();$('no-repeat')?.focus();}
+});
+document.addEventListener('submit',event=>{
+ if(!event.target.matches('[data-form]'))return;
+ event.preventDefault();
+ try{submitAction(event.target)}catch(err){toast(err.message);}
+});
+$('entry').addEventListener('cancel',event=>event.preventDefault());
+render();
+showEntry();
+if(location.protocol.startsWith('http')&&document.querySelector('link[rel="manifest"]')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+
+</script>
+</body>
+</html>
