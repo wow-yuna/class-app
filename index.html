@@ -13,6 +13,8 @@
 @media(max-width:1050px){.layout{grid-template-columns:170px minmax(0,1fr);gap:19px;padding-inline:18px}.top-inner{padding-inline:18px}.grid{grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr)}}
 @media(max-width:760px){.top-inner{padding:8px 12px;gap:7px}.brand{font-size:1rem;gap:6px}.brandmark{width:31px;height:31px}.actions{gap:6px}.actions select{padding:5px;min-height:40px;font-size:.83rem;max-width:105px}.avatar{width:40px;height:40px}.layout{display:block;padding:14px 12px calc(82px + env(safe-area-inset-bottom))}.side{display:none}.mobile{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;bottom:0;inset-inline:0;z-index:5;background:var(--white);border-top:2px solid var(--ink);padding:5px 6px calc(6px + env(safe-area-inset-bottom))}.mobile button{text-align:center;padding:3px 0;font-size:.76rem;line-height:1.25}.mobile .icon{display:block;font-size:17px}.grid{grid-template-columns:1fr}.hero{padding:15px 14px;min-height:163px;position:relative}.hero h1{font-size:clamp(1.75rem,7.4vw,2.4rem)}.hero p{font-size:.85rem}.hero .hero-copy{z-index:1}.art{width:240px;transform:scale(.48);position:absolute;right:3px;transform-origin:right center;top:0;opacity:.96}.hero .hero-copy{max-width:76%}.today-strip{display:grid;grid-auto-flow:column;grid-auto-columns:87%;grid-template-columns:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:3px}.today-strip>*{scroll-snap-align:start}.three.menu-grid{display:grid;grid-auto-columns:65%;grid-auto-flow:column;grid-template-columns:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.menu-grid>*{scroll-snap-align:start}.toast{bottom:76px}.card-head{padding:7px 10px}}
 @media(max-width:365px){.art{transform:scale(.38)}.two{grid-template-columns:1fr}.brand{font-size:.9rem}}
+.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.group-board .pad{overflow-wrap:anywhere}.group-board ul{list-style:none;margin:0;padding:0}.draw-tools{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -65,6 +67,7 @@ try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 const db = saved ?? {classes:classesSeed,storeLibrary:stores,days:{},votes:{},plans:{},wishes:[],announcements:[],social:{},leaves:[]};
 let classId='c1', role='student', studentPreview='s1', page='home', section='discussion', adminTab='orders', scheduleView='week';
 let drawBusy=false, drawResult='', noRepeat=true, toastTimer;
+let drawTab='single', drawFrom='home';
 const views={student:['學員','s1'],duty:['值日生','s2'],ta:['助教','ta'],teacher:['老師','teacher']};
 const isStaff=()=>role==='ta'||role==='teacher';
 const currentClass=()=>db.classes.find(c=>c.id===classId);
@@ -279,10 +282,67 @@ function admin(){
  if(!isStaff())return home();
  return heading('班務後臺',pill(views[role][0],'green'))+'<div class="stack"><div class="tabs">'+[['orders','訂單與異常'],['attend','出缺勤與值日'],['roster','班級與權限'],['stores','店家與菜單'],['schedule','課表編輯'],['notices','公告管理']].map(([key,label])=>btn(label,'admin-tab',adminTab===key?'selected':'',key)).join('')+'</div>'+adminPages[adminTab]()+'</div>';
 }
+function groupPool(source){
+ return source==='all'?students():signedToday();
+}
+function createGroups(pool,mode,size){
+ const shuffled=[...pool];
+ for(let i=shuffled.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+ }
+ if(mode==='size'){
+  return Array.from({length:Math.ceil(shuffled.length/size)},(_,i)=>shuffled.slice(i*size,(i+1)*size));
+ }
+ const groups=Array.from({length:size},()=>[]);
+ shuffled.forEach((member,index)=>groups[index%size].push(member));
+ return groups;
+}
+function randomGroups(){
+ const saved=state().drawGroups;
+ const source=saved?.source??'present', mode=saved?.mode??'count';
+ const headcount=groupPool(source).length;
+ const sourceLabel='今日已簽到且未缺席（'+signedToday().length+' 人）';
+ const rosterLabel='全班學員，含未簽到及缺席（'+students().length+' 人）';
+ const settings='<form id="group-draw-form" class="stack compact" data-form="group-draw">'+
+  select('分組名單','source',[['present',sourceLabel],['all',rosterLabel]],source)+
+  select('分組方式','mode',[['count','指定組數'],['size','指定每組人數']],mode)+
+  '<label><span id="group-amount-label">'+(mode==='size'?'每組人數':'組數')+'</span><input name="amount" type="number" min="1" max="'+Math.max(1,headcount)+'" step="1" required value="'+Math.min(saved?.amount??1,Math.max(1,headcount))+'" aria-describedby="group-help"></label>'+
+  '<p class="muted" id="group-help" aria-live="polite">'+groupHelp(mode,headcount)+'</p>'+
+  '<button type="submit" class="btn primary full" '+(headcount?'':'disabled')+'>開始分組</button></form>';
+ const result=saved?'<section class="stack compact" id="group-result" tabindex="-1" aria-label="分組結果">'+
+  heading('分組結果',pill(saved.groups.length+' 組 · '+saved.groups.reduce((sum,group)=>sum+group.length,0)+' 人','green'))+
+  '<p class="muted">上次分組名單：'+(saved.source==='all'?'全班學員':'當時已簽到且未缺席的學員')+'</p>'+
+  '<div class="group-grid">'+saved.groups.map((group,i)=>card('第 '+(i+1)+' 組',
+   '<ul>'+group.map(member=>'<li class="line">'+esc(member.seat)+' 號 '+esc(member.name)+'</li>').join('')+'</ul>',
+   {tone:'green',extra:pill(group.length+' 人','white'),cls:'group-board'})).join('')+'</div></section>':'';
+ return card('分組設定',settings)+result;
+}
+function groupHelp(mode,headcount){
+ if(!headcount)return '這份名單目前沒有學員。可換一份名單，或先更新簽到。';
+ return mode==='size'?'可填 1 到 '+headcount+' 人，最後一組可能較少。':'可填 1 到 '+headcount+' 組，各組人數最多差 1 人。';
+}
+function updateGroupSettings(formEl){
+ const {source,mode,amount}=formEl.elements;
+ const count=groupPool(source.value).length;
+ amount.max=Math.max(1,count);
+ if(amount.valueAsNumber>Number(amount.max))amount.value=amount.max;
+ $('group-amount-label').textContent=mode.value==='size'?'每組人數':'組數';
+ $('group-help').textContent=groupHelp(mode.value,count);
+ formEl.querySelector('[type="submit"]').disabled=count===0;
+}
 function draw(){
  if(role!=='teacher')return home();
+ const tools='<div class="draw-tools">'+btn('← 回上一頁','draw-back')+'</div>'+
+  heading(drawTab==='groups'?'課堂隨機分組':'課堂隨機抽籤',pill('老師專用','green'))+
+  '<p class="muted">'+esc(dateLabel(day))+' · '+esc(currentClass().name)+'</p>'+
+  '<nav class="tabs" aria-label="課堂抽籤模式">'+[['single','隨機點名'],['groups','隨機分組']].map(([id,name])=>
+   '<button type="button" class="btn '+(drawTab===id?'selected':'')+'" data-act="draw-tab" data-value="'+id+'" aria-pressed="'+(drawTab===id)+'" '+(drawBusy?'disabled':'')+'>'+name+'</button>').join('')+'</nav>';
+ return '<div class="stack">'+tools+(drawTab==='groups'?randomGroups():singleDraw())+'</div>';
+}
+function singleDraw(){
  const candidates=signedToday();const past=state().drawn;
- return heading('課堂隨機抽籤',pill('老師專用','green'))+'<div class="grid">'+card('抽一位同學回答','<div class="result '+(drawBusy?'spinning':'')+'" id="draw-result" aria-live="polite">'+esc(drawResult||'準備抽籤')+'</div><label class="check spacer"><input id="no-repeat" type="checkbox" '+(noRepeat?'checked':'')+' '+(drawBusy?'disabled':'')+'> 排除已抽過的學員</label><div class="row spacer">'+btn('開始抽籤','draw','primary','',drawBusy||!candidates.some(p=>!noRepeat||!past.includes(p.id)))+btn('全班重抽','draw-reset','yellow','',drawBusy)+'</div>',{tone:'blue'})+
+ return '<div class="grid">'+card('抽一位同學回答','<div class="result '+(drawBusy?'spinning':'')+'" id="draw-result" aria-live="polite">'+esc(drawResult||'準備抽籤')+'</div><label class="check spacer"><input id="no-repeat" type="checkbox" '+(noRepeat?'checked':'')+' '+(drawBusy?'disabled':'')+'> 排除已抽過的學員</label><div class="row spacer">'+btn('開始抽籤','draw','primary','',drawBusy||!candidates.some(p=>!noRepeat||!past.includes(p.id)))+btn('全班重抽','draw-reset','yellow','',drawBusy)+'</div>',{tone:'blue'})+
  card('今日已簽到名單',candidates.map(p=>'<div class="spread line"><span>'+p.seat+' 號 '+esc(p.name)+'</span>'+(past.includes(p.id)?pill('已抽中','green'):'')+'</div>').join('')||empty('今天還沒有已簽到學員。'),{extra:pill(candidates.length+' 人','white')})+'</div>';
 }
 function render(){
@@ -320,13 +380,14 @@ function showProfile(){
 const extra=(title,body,subtitle='')=>dialog('extra',title,subtitle,body);
 function jump(id){
  if(!allowed(id))return;
+ if(id==='draw'&&page!=='draw')drawFrom=page;
  page=id;render();window.scrollTo(0,0);$('main').focus({preventScroll:true});
 }
 function setRole(next){
  if(!views[next]||drawBusy)return;
  for(const id of ['profile','extra','entry'])$(''+id).close();
  classId=isStaff()&&['ta','teacher'].includes(next)?classId:'c1';
- role=next;drawResult='';jump('home');showEntry();
+ role=next;drawResult='';drawTab='single';jump('home');showEntry();
 }
 
 
@@ -473,6 +534,13 @@ async function clickAction(act,val){
  case 'vote-pick':
   if(voteState().status!=='待助教決策')return;
   extra('決定下週 5 家店',form('vote-pick',db.storeLibrary.map(v=>'<label class="check"><input type="checkbox" name="pick" value="'+esc(v.id)+'"> '+esc(v.name)+'</label>').join(''),'排定下週菜單'));return;
+ case 'draw-back':
+  if(role==='teacher')jump(allowed(drawFrom)?drawFrom:'home');return;
+ case 'draw-tab':
+  if(role==='teacher'&&!drawBusy&&['single','groups'].includes(val)){
+   drawTab=val;render();document.querySelector('[data-act="draw-tab"][aria-pressed="true"]')?.focus();
+  }
+  return;
  case 'draw-reset':
   if(role==='teacher'&&!drawBusy){d.drawn=[];drawResult='準備抽籤';refresh('已清空本班抽籤紀錄。');}return;
  case 'draw':{
@@ -493,6 +561,19 @@ function submitAction(formEl){
  for(const el of formEl.querySelectorAll('[required]'))if(!String(data[el.name]??'').trim())throw Error('請填寫必填欄位。');
  const d=state(), p=me();let message;
  switch(act){
+ case 'group-draw':{
+  if(role!=='teacher'||page!=='draw'||drawTab!=='groups'||drawBusy)return;
+  if(!['present','all'].includes(data.source)||!['count','size'].includes(data.mode))return;
+  const pool=groupPool(data.source);
+  const amount=Number(data.amount);
+  if(!pool.length)throw Error('分組名單目前沒有學員。');
+  if(!Number.isInteger(amount)||amount<1||amount>pool.length)throw Error('請輸入 1 到 '+pool.length+' 的整數。');
+  const groups=createGroups(pool,data.mode,amount).map(group=>group.map(({name,seat})=>({name,seat})));
+  d.drawGroups={source:data.source,mode:data.mode,amount,groups};
+  refresh('分組完成，共 '+groups.length+' 組。');
+  $('group-result')?.focus();
+  return;
+ }
  case 'dish':{
   orderAllowed();const dish=vendor(d.storeId).menu.find(x=>x.id===val);if(!dish)return;
   const row={person:p.id,storeId:d.storeId,item:dish.name,price:dish.price,option:data.option,note:data.note,status:'已訂餐'};
@@ -586,6 +667,7 @@ document.addEventListener('change',event=>{
  const el=event.target;
  if(el.matches('[data-role]'))setRole(el.value);
  if(el.matches('[data-student]')&&role==='student'&&students().some(p=>p.id===el.value)){studentPreview=el.value;$('profile').close();render();showEntry();}
+ if(el.form?.id==='group-draw-form'&&['source','mode'].includes(el.name))updateGroupSettings(el.form);
  if(el.id==='no-repeat'){noRepeat=el.checked;render();$('no-repeat')?.focus();}
 });
 document.addEventListener('submit',event=>{
